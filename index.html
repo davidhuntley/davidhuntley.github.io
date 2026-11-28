@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David's Games</title>
+  <meta name="description" content="Thornhold 3D, the Thornhold card game, and Wildwood 13.">
+  <meta name="theme-color" content="#1d1610">
+  <link rel="icon" href="favicon.svg">
+  <style>
+    :root {
+      --bg: #1d1610;
+      --panel: #2a1d12;
+      --gold: #e8c46a;
+      --cream: #f3e6c8;
+      --muted: #cbb894;
+      --line: #8a6634;
+      --ink: #1d1306;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 30% 15%, #3a2a1a 0%, #1d1610 55%, #120e0a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 18px 48px;
+    }
+    main {
+      width: 100%;
+      max-width: 720px;
+    }
+    header { text-align: center; margin-bottom: 28px; }
+    h1 {
+      font-family: Georgia, "Palatino Linotype", serif;
+      letter-spacing: 0.06em;
+      font-size: clamp(2rem, 6vw, 3rem);
+      color: var(--gold);
+      margin: 0 0 8px;
+      text-shadow: 0 2px 0 #000;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .games {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    a.game {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: linear-gradient(165deg, #4a301a, #24170d);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,220,140,.12);
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    a.game:hover, a.game:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(0,0,0,.55), 0 0 0 1px rgba(232,196,106,.35);
+      outline: none;
+    }
+    a.game h2 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+    a.game p {
+      margin: 0;
+      color: var(--cream);
+      font-size: 1.05rem;
+      line-height: 1.4;
+    }
+    a.game .go {
+      display: inline-block;
+      margin-top: 12px;
+      background: linear-gradient(#e8bf62, #b98a2e);
+      color: var(--ink);
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 8px;
+      box-shadow: 0 2px 0 #6b4c14;
+    }
+    .tip {
+      margin: 28px 4px 0;
+      padding: 16px 18px;
+      background: rgba(0,0,0,.28);
+      border: 1px solid #6b4f2a;
+      border-radius: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .tip strong { color: var(--gold); font-weight: bold; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95em;
+      color: var(--cream);
+      background: #0006;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>David's Games</h1>
+      <p class="sub">A short way into the games we made.</p>
+    </header>
+    <div class="games">
+      <a class="game" href="https://davidhuntley.github.io/thornhold/world/">
+        <h2>Thornhold 3D</h2>
+        <p>Walk the town, pick a hero, and play together.</p>
+        <span class="go">Play the 3D town</span>
+      </a>
+      <a class="game" href="https://davidhuntley.github.io/thornhold/">
+        <h2>Thornhold</h2>
+        <p>Relics of the Warlord — the card game, on one device.</p>
+        <span class="go">Play the card game</span>
+      </a>
+      <a class="game" href="https://davidhuntley.github.io/wildwood13/">
+        <h2>Wildwood 13</h2>
+        <p>A forest trick-taking and meld game for 2 to 4 players.</p>
+        <span class="go">Play Wildwood 13</span>
+      </a>
+    </div>
+    <p class="tip">
+      To jump straight into the 3D game, type
+      <strong><code>davidhuntley.github.io/play</code></strong>
+      in the address bar.
+    </p>
+  </main>
+</body>
+</html>
