@@ -210,7 +210,7 @@ label input, .names input {
 
 .card {
   width: 96px;
-  aspect-ratio: 5 / 7.15;
+  aspect-ratio: 605 / 900;
   background: #fffdf8;
   border: 3px solid var(--edge, #e0b85a);
   border-radius: 12px;
@@ -258,21 +258,25 @@ label input, .names input {
 .card.small .pip { width: 13px; height: 13px; top: 18px; left: 4px; }
 .card.med .pip { width: 20px; height: 20px; top: 28px; }
 .card .pip svg { width: 68%; height: 68%; display: block; }
+/* Width and height are both set so the image box stays inside the card.
+   object-fit: contain then shows the whole picture, including the top. */
 .card .art {
   position: absolute;
-  left: 16%;
-  right: 4%;
-  top: 18%;
-  height: 40%;
+  left: 6%;
+  width: 88%;
+  top: 14%;
+  height: 48%;
   object-fit: contain;
-  object-position: center bottom;
+  object-position: center center;
   pointer-events: none;
 }
-.card.plain .art { left: 8%; right: 8%; top: 16%; height: 56%; }
-.card.lg .art { height: 44%; top: 16%; }
-.card.lg.plain .art { height: 58%; }
-.card.small .art { top: 20%; height: 46%; left: 14%; }
-.card.small.plain .art { height: 62%; top: 16%; }
+.card.plain .art { left: 8%; width: 84%; top: 12%; height: 72%; }
+.card.lg .art { top: 12%; height: 54%; }
+.card.lg.plain .art { top: 10%; height: 76%; }
+.card.small .art { left: 4%; width: 92%; top: 18%; height: 56%; }
+.card.small.plain .art { top: 16%; height: 70%; }
+.card.med .art { top: 14%; height: 54%; }
+.card.med.plain .art { height: 70%; }
 .card .banner {
   position: absolute;
   left: 4%;
@@ -330,7 +334,7 @@ label input, .names input {
   font-size: 12px;
 }
 .card.back {
-  background: #7a1422 url("img/back.webp") center / cover no-repeat;
+  background: #7a1422 url("img/back.webp") center / contain no-repeat;
   border-color: #e8c46a;
 }
 
