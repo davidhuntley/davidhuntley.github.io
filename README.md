@@ -8,3 +8,4 @@ https://davidhuntley.github.io/
 - Short 3D address: https://davidhuntley.github.io/play/
 - Thornhold card game: https://davidhuntley.github.io/thornhold/
 - Wildwood 13: https://davidhuntley.github.io/wildwood13/
+- Kingdom Shuffle: https://davidhuntley.github.io/kingdom-shuffle/
