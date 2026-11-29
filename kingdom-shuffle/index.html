@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kingdom Shuffle</title>
+<meta name="description" content="Kingdom Shuffle — a medieval twist on Screw Your Neighbor. Keep, trade, and don't be the lowest.">
+<meta name="theme-color" content="#2f7a3e">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="setup" class="screen setup">
+  <div class="setup-card">
+    <img class="setup-hero" src="img/back.webp" alt="Kingdom Shuffle card back">
+    <h1>Kingdom Shuffle</h1>
+    <p class="tag">Keep, trade, and don't be the lowest card.</p>
+    <div class="seg" id="modeSeg">
+      <button type="button" data-mode="ai" class="on">Versus the computer</button>
+      <button type="button" data-mode="hotseat">Pass and play</button>
+    </div>
+    <div id="aiFields">
+      <label>Your name <input id="youName" maxlength="16" value="You" autocomplete="nickname"></label>
+      <div class="label">Computer opponents</div>
+      <div class="seg" id="aiCount">
+        <button type="button" data-n="2">2</button>
+        <button type="button" data-n="3" class="on">3</button>
+        <button type="button" data-n="4">4</button>
+        <button type="button" data-n="5">5</button>
+      </div>
+    </div>
+    <div id="hotFields" hidden>
+      <div class="label">Players around the table</div>
+      <div class="seg" id="humanCount">
+        <button type="button" data-n="2">2</button>
+        <button type="button" data-n="3">3</button>
+        <button type="button" data-n="4" class="on">4</button>
+        <button type="button" data-n="5">5</button>
+        <button type="button" data-n="6">6</button>
+      </div>
+      <div id="nameFields" class="names"></div>
+    </div>
+    <button type="button" id="startBtn" class="primary big">Deal the cards</button>
+    <button type="button" id="howBtn" class="ghost big">How to play</button>
+    <p class="tag"><a href="../">Back to David's Games</a></p>
+  </div>
+</div>
+
+<div id="table" class="screen" hidden>
+  <header class="topbar">
+    <a class="home" href="../">David's Games</a>
+    <div class="brand">Kingdom <b>Shuffle</b></div>
+    <button type="button" id="rulesBtn" class="icon" title="How to play">?</button>
+    <button type="button" id="newBtn" class="icon word" title="New game">New</button>
+  </header>
+  <div class="play">
+    <div class="felt">
+      <div class="felt-top">
+        <div id="roundLabel">Round 1</div>
+        <div class="deckchip"><div class="card back tiny" aria-hidden="true"></div><span id="deckLabel">54</span></div>
+      </div>
+      <div id="seats" class="seats"></div>
+      <div id="status" class="status" aria-live="polite"></div>
+      <div id="hero" class="hero"></div>
+      <div id="actions" class="actions"></div>
+    </div>
+    <details id="logWrap" class="logwrap">
+      <summary>What happened</summary>
+      <ol id="log"></ol>
+    </details>
+  </div>
+</div>
+
+<div id="pass" class="screen pass" hidden>
+  <div class="pass-card">
+    <p class="kicker">Pass the device</p>
+    <img src="img/back.webp" alt="">
+    <h2 id="passName">Player</h2>
+    <p id="passHint"></p>
+    <p>Hide the cards until they are looking.</p>
+    <button type="button" id="passReady" class="primary big">I'm ready</button>
+  </div>
+</div>
+
+<div id="rules" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <h2 id="rulesTitle">How to play</h2>
+    <p>Everyone starts with <b>5 counters</b>. A player at 0 is out. The last player with counters wins.</p>
+    <p>Each round the dealer gives every player still in <b>one card, face down</b>. You may look at your own. Then, starting on the dealer's left, each player <b>keeps</b> their card or <b>trades</b> with the player on their left. The dealer goes last and may instead swap with the top card of the deck.</p>
+    <p>Everyone reveals. The <b>lowest</b> card loses a counter. Players tied for lowest each lose one. Ace is high and 2 is low: 2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, King, Ace. The deal passes left.</p>
+    <h3>The deck</h3>
+    <p>54 cards. Each rank has two plain cards and two with an ability, plus two Jokers. Plain cards are only their number. Crown, Not Today, and Peek happen before the reveal. Every other ability stays secret until the cards are shown.</p>
+    <table>
+      <tr><td><b>Crown</b> · Ace</td><td>Flip it face up. No one can trade with you.</td></tr>
+      <tr><td><b>Sneak</b> · 2</td><td>You may trade past a Crown to the next player.</td></tr>
+      <tr><td><b>Not Today</b> · 3</td><td>You may refuse a trade. Flip it up: it counts as 8, and they go around you.</td></tr>
+      <tr><td><b>Grudge</b> · 4</td><td>If you lose holding this, whoever traded it to you loses a counter too.</td></tr>
+      <tr><td><b>Peek</b> · 5</td><td>Before you decide, secretly look at the card on your left.</td></tr>
+      <tr><td><b>Sticky</b> · 6</td><td>If this is traded to you, you must keep it.</td></tr>
+      <tr><td><b>Lucky</b> · 7</td><td>If you tie for lowest, you are safe.</td></tr>
+      <tr><td><b>Late Bloomer</b> · 8</td><td>If you kept it all round without trading, +3.</td></tr>
+      <tr><td><b>Gambler</b> · 9</td><td>At the reveal you may swap for the top deck card. Keep the draw.</td></tr>
+      <tr><td><b>Double Down</b> · 10</td><td>Lowest: lose 2. Highest: gain 1.</td></tr>
+      <tr><td><b>Bodyguard</b> · Jack</td><td>You may take the loss for the player on your right.</td></tr>
+      <tr><td><b>Shield</b> · Queen</td><td>If you lose, you don't lose a counter.</td></tr>
+      <tr><td><b>Taxes</b> · King</td><td>If you have the highest card, take the loser's counter.</td></tr>
+      <tr><td><b>Copycat</b> · Joker</td><td>At the reveal you become the number on your right.</td></tr>
+    </table>
+    <h3>Odd cases at this table</h3>
+    <ul>
+      <li><b>Left</b> is the next player still in, going around the table. <b>Right</b> is the other way. Players already out are skipped. With two players, the other person is both.</li>
+      <li>A <b>Crown</b> is face up while you hold it. You may still trade it away. <b>Sneak</b> is the only way past a Crown, and it skips to the next player. It does not take the Crown.</li>
+      <li><b>Not Today</b> works once. After it flips, it stays an 8 even if it is traded later. If the next player is behind a Crown and you have no Sneak, or the trade would come back to you, it stops and you keep your card. It does not block the dealer's swap with the deck.</li>
+      <li><b>Sticky</b> locks only a card that was traded to you, including the dealer's swap with the deck. A Sticky you were dealt can still be passed on. Someone else may trade you out of a stuck card, and then they are stuck with it.</li>
+      <li><b>Grudge</b> blames the last player who handed you that card. A card from the deck blames no one. Lucky means you did not lose, so Grudge stays quiet. Shield does not stop Grudge. A Bodyguard taking your hit does not stop it either.</li>
+      <li><b>Peek</b> looks once at the player directly on your left. Face-up cards are already public.</li>
+      <li><b>Late Bloomer</b> gets +3 only if that exact card was dealt to you and you never traded it. An 8 becomes a Jack (and a kept one can beat a 10). Copycat does not copy the +3.</li>
+      <li><b>Copycat</b> becomes the number on your right after Gambler draws, and after a flipped Not Today (that one is 8). It does not copy abilities. If Copycats point in a circle, they count as 1, under a 2.</li>
+      <li><b>Gamblers</b> choose after the cards are face up, from the dealer's left. A Gambler you draw that way cannot be gambled again. Cards given to the deck this round are set aside.</li>
+      <li><b>Lucky</b> saves you only when someone else ties you for lowest. If every lowest card is Lucky, nobody loses.</li>
+      <li><b>Double Down</b> loses 2 among the lowest, unless Shield or Lucky saves you, and gains 1 among the highest when you are not also lowest. A tie for highest still gains. If every card ties, Double Down is lowest and does not also gain.</li>
+      <li><b>Shield</b> cancels your own lowest-card loss, including Double Down's extra. It does not cancel Grudge or a loss you volunteer as Bodyguard.</li>
+      <li><b>Bodyguard</b> may take the showdown loss of the player on your right, after Shield, Lucky, and Double Down. Each loss is offered once, to the player on that loser's left.</li>
+      <li><b>Taxes</b> collects only if you alone have the highest card. You receive every counter someone actually pays, including Grudge. If they are short, you get only what they had. A tie for highest collects nothing. Double Down's bonus is a new counter.</li>
+      <li>Counters cannot fall below 0 and can rise above 5. If everyone hits 0 together, it is a draw. After 30 rounds, whoever has the most counters wins.</li>
+    </ul>
+    <button type="button" id="rulesClose" class="primary">Got it</button>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
