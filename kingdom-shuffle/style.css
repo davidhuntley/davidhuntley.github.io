@@ -220,6 +220,13 @@ label input, .names input {
   color: #24160c;
   margin: 0 auto;
 }
+/* 1.5× the 0.25s card drop used in Wildwood. Each new card eases in,
+   so a deal, a trade, and a reveal all take a little longer to read. */
+.card.in { animation: card-in .375s ease; }
+@keyframes card-in {
+  from { transform: translateY(-18px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
 .card.small { width: 78px; }
 .card.med { width: 120px; }
 .card.lg { width: min(230px, 68vw); }
@@ -396,4 +403,5 @@ label input, .names input {
 }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto; }
+  .card.in { animation: none; }
 }
